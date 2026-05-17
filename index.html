@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaw Rib (ZedGUI) - Cybersecurity & Hacktivist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(15, 12, 41, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00d4ff;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.1), transparent);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #7c3aed, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.5)); }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: 2px solid #00d4ff;
+            background: transparent;
+            color: #00d4ff;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #00d4ff;
+            color: #0f0c29;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00d4ff, #7c3aed);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.8);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 20px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        section h2 {
+            font-size: 42px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #00d4ff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #7c3aed;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #c0c0c0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(124, 58, 237, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skill-card li {
+            padding: 8px 0;
+            color: #b0b0b0;
+        }
+
+        .skill-card li:before {
+            content: "▸ ";
+            color: #7c3aed;
+            margin-right: 10px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            transform: translateY(-10px);
+        }
+
+        .project-card h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .project-card p {
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: rgba(124, 58, 237, 0.3);
+            color: #7c3aed;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid #7c3aed;
+        }
+
+        .mission-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.1));
+            border-left: 4px solid #00d4ff;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .mission-box h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+
+        .contact-section {
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: 2px solid #00d4ff;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #00d4ff;
+            color: #0f0c29;
+        }
+
+        footer {
+            background: rgba(15, 12, 41, 0.95);
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 2px solid #00d4ff;
+            color: #707070;
+        }
+
+        .certificate {
+            background: rgba(124, 58, 237, 0.1);
+            border: 2px solid #7c3aed;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .certificate h4 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">ZedGUI</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+    <img SRC="jmcs.png" height=200 weight=200>
+        <div class="container">
+            <h1>Zaw Rib (ZedGUI)</h1>
+            <p>Cybersecurity Specialist | Ethical Hacker | Democracy Advocate</p>
+            <p style="color: #888; font-size: 16px; margin-top: 20px;">Justice Myanmar Cyber Security (JMCS) - Fight For Democracy</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Cybersecurity Specialist & Hacktivist</h3>
+                    <p>I am a dedicated cybersecurity professional and ethical hacker committed to fighting for digital freedom and democracy. With expertise in penetration testing, network security, and browser exploitation, I work to expose vulnerabilities and protect against malicious cyber threats.</p>
+                    <p>As a member of Justice Myanmar Cyber Security (JMCS), I actively participate in operations aimed at challenging authoritarian regimes and promoting democratic values through ethical hacking and cybersecurity activism.</p>
+                    <p>My technical foundation is built on formal training in Python programming and hands-on experience with industry-leading penetration testing frameworks.</p>
+                    <div class="certificate">
+                        <h4>🏆 SoloLearn Python Core Certificate</h4>
+                        <p>Issued: March 15, 2024</p>
+                        <p>Demonstrating theoretical and practical understanding of Python programming</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="mission-box">
+                        <h3>Our Mission</h3>
+                        <p><strong>"The advantage of something is the weakness of it."</strong></p>
+                        <p>Justice Myanmar Cyber Security operates on the principle that understanding vulnerabilities is key to building stronger defenses. We believe in using cybersecurity skills for justice, transparency, and the advancement of democratic principles.</p>
+                        <p style="margin-top: 20px; font-size: 14px; color: #888;">We don't want military government. We fight for democracy through ethical cyber operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🐍 Programming Languages</h3>
+                    <ul>
+                        <li>Python (Advanced)</li>
+                        <li>Shell Scripting</li>
+                        <li>Java</li>
+                        <li>JavaScript</li>
+                        <li>HTML/CSS</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🛡️ Penetration Testing</h3>
+                    <ul>
+                        <li>Android Application Pentesting</li>
+                        <li>Linux System Management</li>
+                        <li>Network Reconnaissance</li>
+                        <li>Vulnerability Assessment</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🔐 Cybersecurity Tools</h3>
+                    <ul>
+                        <li>Proxy Management & Testing</li>
+                        <li>Zapya Exploit</li>
+                        <li>Network Analysis</li>
+                        <li>Database Security</li>
+                        <li>API Hacking</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🖥️ Systems & Platforms</h3>
+                    <ul>
+                        <li>Linux/Termux</li>
+                        <li>Android Security</li>
+                        <li>Web Application Security</li>
+                        <li>Cloud Security</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>📊 Data & Analysis</h3>
+                    <ul>
+                        <li>Data Extraction</li>
+                        <li>OSINT</li>
+                        <li>Threat Analysis</li>
+                        <li>Security Research</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>🌐 Activism & Advocacy</h3>
+                    <ul>
+                        <li>Digital Rights</li>
+                        <li>Democracy Advocacy</li>
+                        <li>Community Organizing</li>
+                        <li>Ethical Hacking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Key Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Proxy-Checker-2024</h3>
+                    <p>A comprehensive Python-based proxy validation tool designed to test and verify proxy server functionality across multiple platforms. Supports concurrent checking with multi-threading capabilities.</p>
+                    <p><strong>Purpose:</strong> Anonymization and network security testing</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Networking</span>
+                        <span class="tech-tag">Multi-threading</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>BeEF-Termux-NoError</h3>
+                    <p>Automated installation and configuration of BeEF (Browser Exploitation Framework) on Termux with SQLite3 error fixes. Enables advanced client-side penetration testing on mobile platforms.</p>
+                    <p><strong>Purpose:</strong> Browser-based exploitation and security research</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">BeEF</span>
+                        <span class="tech-tag">Termux</span>
+                        <span class="tech-tag">Bash</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Metasploit-Termux-NoError</h3>
+                    <p>Streamlined Metasploit Framework deployment on Termux without errors. Provides access to comprehensive penetration testing capabilities on Android devices.</p>
+                    <p><strong>Purpose:</strong> Mobile penetration testing and exploit development</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Metasploit</span>
+                        <span class="tech-tag">Termux</span>
+                        <span class="tech-tag">Security</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>JMCS Operations</h3>
+                    <p>Active participation in Justice Myanmar Cyber Security operations targeting government infrastructure vulnerabilities. Focus on exposing security flaws and promoting democratic principles through ethical hacking.</p>
+                    <p><strong>Purpose:</strong> Cyber activism for democracy and justice</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Activism</span>
+                        <span class="tech-tag">OSINT</span>
+                        <span class="tech-tag">Hacking</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>API Security Research</h3>
+                    <p>In-depth research and testing of API vulnerabilities, particularly in government and corporate systems. Development of tools for identifying and documenting security weaknesses.</p>
+                    <p><strong>Purpose:</strong> Vulnerability disclosure and security awareness</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">API Testing</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Security</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Database Security Audits</h3>
+                    <p>Comprehensive security audits of publicly exposed databases and cloud services. Documentation of vulnerabilities in Firebase and other cloud platforms used by government entities.</p>
+                    <p><strong>Purpose:</strong> Data protection and transparency</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Database</span>
+                        <span class="tech-tag">Cloud</span>
+                        <span class="tech-tag">Security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p style="font-size: 18px; margin-bottom: 30px;">Connect with me on social platforms or reach out through official channels</p>
+            <div class="social-links">
+                <a href="https://github.com/ZawRib" target="_blank">GitHub</a>
+                <a href="https://t.me/ZedGUI" target="_blank">Telegram</a>
+                <a href="https://t.me/JMCS_HACKER" target="_blank">JMCS Channel</a>
+                <a href="https://www.facebook.com/zawrip.lahpai" target="_blank">Facebook</a>
+            </div>
+            <p style="color: #888; margin-top: 40px;">For security research inquiries and collaboration opportunities</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Zaw Rib (ZedGUI) | Justice Myanmar Cyber Security (JMCS)</p>
+            <p style="margin-top: 10px; font-size: 14px;">Fighting for democracy through ethical cybersecurity | "The advantage of something is the weakness of it."</p>
+        </div>
+    </footer>
+</body>
+</html>
